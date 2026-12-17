@@ -1,0 +1,13 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment: { MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: jobtracker }
+    ports: ["127.0.0.1:3306:3306"]
+    volumes:
+      - ./server/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - mysql_data:/var/lib/mysql
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: [mongo_data:/data/db]
+volumes: { mysql_data: , mongo_data: }
